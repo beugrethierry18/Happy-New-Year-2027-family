@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Bonne Année 2027 — Thierry Beugré</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="page">
+    <section class="sheet" aria-label="Carte de vœux personnalisée 2027">
+      <header class="sheet-header">
+        <span class="eyebrow">1er janvier 2027 · Vœux personnalisés</span>
+        <h1 class="title">Bonne &amp; Heureuse Année</h1>
+        <p class="subtitle">
+          Écris ton prénom pour tirer un verset biblique et garder ta carte souvenir.
+        </p>
+      </header>
+
+      <!-- État 1 : Saisie du prénom -->
+      <form class="form-panel" id="nameForm" novalidate>
+        <label for="userName" class="form-label">Ton prénom</label>
+        <div class="input-row">
+          <input
+            type="text"
+            id="userName"
+            class="name-input"
+            placeholder="Ex. Maman, Paul, Esther..."
+            autocomplete="given-name"
+            maxlength="40"
+            required
+          />
+          <button type="submit" class="btn-primary">
+            Découvrir mon message
+          </button>
+        </div>
+        <p class="form-hint" id="formHint" aria-live="polite"></p>
+      </form>
+
+      <!-- État 2 : Carte personnalisée -->
+      <article class="result-panel" id="resultPanel" hidden>
+        <div class="card-preview" id="cardPreview">
+          <p class="personal-greeting" id="personalGreeting"></p>
+
+          <blockquote class="verse-box">
+            <p class="verse-text" id="verseText"></p>
+            <footer class="verse-ref" id="verseRef"></footer>
+          </blockquote>
+
+          <p class="blessing-text" id="blessingText"></p>
+
+          <div class="signature">
+            <strong>Thierry Beugré</strong>
+            <span>Avec toute mon affection</span>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn-primary" id="saveImageBtn">
+            Garder mon message
+          </button>
+          <button type="button" class="btn-secondary" id="drawAnotherBtn">
+            Tirer un autre verset
+          </button>
+          <button type="button" class="btn-ghost" id="changeNameBtn">
+            Changer de prénom
+          </button>
+        </div>
+
+        <p class="save-feedback" id="saveFeedback" aria-live="polite"></p>
+      </article>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
